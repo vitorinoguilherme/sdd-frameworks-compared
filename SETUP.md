@@ -5,15 +5,20 @@ Pacote: @opengsd/gsd-core (antes chamado @opengsd/get-shit-done-redux — renome
 Versão: v1.6.0
 Data do setup: 2026-06-30
 
-## Notas de instalação
+## Instalação isolada
 
-Instalação em ambiente ISOLADO — não polui ~/.claude global nem outras sessões.
+Instalado em ambiente ISOLADO — não polui ~/.claude global nem outras sessões.
 
 O instalador hardcoda caminhos $HOME/.claude/... nas skills, então o isolamento
-usa override de HOME (não CLAUDE_CONFIG_DIR):
+usa override de HOME. Adicionalmente, as ferramentas gerenciadas pelo mise (node)
+precisam de env vars extras para apontar ao diretório de dados real do mise:
 
     SANDBOX=$HOME/dev/ia/test-sdd-comments/.gsd-iso/05-open-gsd
-    HOME=$SANDBOX npx @opengsd/gsd-core@latest
+    HOME=$SANDBOX \
+      MISE_DATA_DIR=/home/vitorino/.local/share/mise \
+      MISE_GLOBAL_CONFIG_FILE=/home/vitorino/.config/mise/config.toml \
+      DISABLE_AUTOUPDATER=1 \
+      npx @opengsd/gsd-core@latest
 
 Resultado: 69 skills + hooks + gsd-core ficam em $SANDBOX/.claude, invisíveis
 para sessões normais do Claude Code.
@@ -23,15 +28,23 @@ git status).
 
 ## Como abrir o Claude Code com open-gsd
 
-Dentro de worktrees/05-open-gsd:
+Usar o launcher que encapsula todas as env vars necessárias:
 
-    SANDBOX=$HOME/dev/ia/test-sdd-comments/.gsd-iso/05-open-gsd
-    HOME=$SANDBOX claude
+    cd worktrees/05-open-gsd
+    ../../.gsd-iso/05-open-gsd/launch.sh
 
-Com HOME apontando pro sandbox, o Claude Code carrega as skills e hooks do
-open-gsd. Após iniciar, rodar /gsd-new-project para começar o teste.
+Conteúdo do launcher ($SANDBOX/launch.sh):
+
+    #!/usr/bin/env bash
+    export HOME="/home/vitorino/dev/ia/test-sdd-comments/.gsd-iso/05-open-gsd"
+    export MISE_DATA_DIR="/home/vitorino/.local/share/mise"
+    export MISE_GLOBAL_CONFIG_FILE="/home/vitorino/.config/mise/config.toml"
+    export DISABLE_AUTOUPDATER=1
+    exec claude "$@"
+
+Após iniciar, rodar /gsd-new-project para começar o teste.
 
 ## Sessões sem open-gsd (outros worktrees)
 
-Abrir normalmente: `claude` (sem prefixo HOME). As skills do open-gsd não
-serão carregadas.
+Abrir normalmente: `claude` (sem launcher). As skills do open-gsd não serão
+carregadas e ~/.claude global permanece limpo.
