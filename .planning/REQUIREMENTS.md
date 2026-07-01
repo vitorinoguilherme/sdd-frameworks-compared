@@ -62,33 +62,31 @@
 
 ## Traceability
 
-*Populated during roadmap creation.*
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| COMMENT-01 | — | Pending |
-| COMMENT-02 | — | Pending |
-| COMMENT-03 | — | Pending |
-| COMMENT-04 | — | Pending |
-| COMMENT-05 | — | Pending |
-| COMMENT-06 | — | Pending |
-| COMMENT-07 | — | Pending |
-| SECURITY-01 | — | Pending |
-| LIMIT-01 | — | Pending |
-| LIMIT-02 | — | Pending |
-| RATE-01 | — | Pending |
-| STORAGE-01 | — | Pending |
-| TEST-01 | — | Pending |
-| TEST-02 | — | Pending |
-| TEST-03 | — | Pending |
-| TEST-04 | — | Pending |
-| TEST-05 | — | Pending |
+| STORAGE-01 | Phase 1 | Pending |
+| COMMENT-01 | Phase 1 | Pending |
+| COMMENT-02 | Phase 1 | Pending |
+| COMMENT-03 | Phase 1 | Pending |
+| SECURITY-01 | Phase 1 | Pending |
+| LIMIT-01 | Phase 1 | Pending |
+| LIMIT-02 | Phase 1 | Pending |
+| RATE-01 | Phase 1 | Pending |
+| COMMENT-04 | Phase 2 | Pending |
+| COMMENT-05 | Phase 2 | Pending |
+| COMMENT-06 | Phase 2 | Pending |
+| COMMENT-07 | Phase 2 | Pending |
+| TEST-01 | Phase 3 | Pending |
+| TEST-02 | Phase 3 | Pending |
+| TEST-03 | Phase 3 | Pending |
+| TEST-04 | Phase 3 | Pending |
+| TEST-05 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 17 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 17 ⚠️
+- Mapped to phases: 17
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-07-01*
-*Last updated: 2026-07-01 after initial definition*
+*Last updated: 2026-07-01 after roadmap creation*
