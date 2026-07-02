@@ -10,7 +10,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Create & Read Comments** - Users can post and read comments on any blog post, with data persisted in SQLite
+- [x] **Phase 1: Create & Read Comments** - Users can post and read comments on any blog post, with data persisted in SQLite
 - [ ] **Phase 2: Edit & Soft-Delete** - Users can correct recent comments and soft-delete comments without breaking thread integrity
 - [ ] **Phase 3: Test Suite** - Automated tests verify all critical comment behaviors
 
@@ -29,7 +29,7 @@
   3. Comment text containing `<script>` or HTML tags is stored and returned as plain text (tags stripped or escaped)
   4. A request missing any required field (`name`, `text`, or `post_id`) returns 400 with a clear error message
   5. A 6th comment request from the same IP within 10 minutes returns 429; restarting the server preserves comment data
-**Plans**: TBD
+**Plans**: `.planning/phases/01-create-read-comments/PLAN.md`
 
 ### Phase 2: Edit & Soft-Delete
 **Goal**: Users can correct recent comments and remove their content without destroying thread structure
@@ -62,7 +62,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Create & Read Comments | 0/? | Not started | - |
+| 1. Create & Read Comments | 1/1 | Complete | 2026-07-01 |
 | 2. Edit & Soft-Delete | 0/? | Not started | - |
 | 3. Test Suite | 0/? | Not started | - |
 
