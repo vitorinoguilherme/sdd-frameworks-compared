@@ -37,4 +37,36 @@ function createComment({ postId, parentId, name, text }) {
   };
 }
 
-module.exports = { createComment };
+function getComments(postId) {
+  const rows = db.prepare(
+    'SELECT * FROM comments WHERE post_id = ? ORDER BY created_at ASC'
+  ).all(String(postId));
+
+  const toShape = row => ({
+    id: row.id,
+    post_id: row.post_id,
+    parent_id: row.parent_id,
+    name: row.deleted_at ? null : row.name,
+    text: row.deleted_at ? '[comentário removido]' : row.text,
+    created_at: row.created_at,
+    edited: row.edited === 1,
+    replies: [],
+  });
+
+  const byId = {};
+  const roots = [];
+
+  for (const row of rows) {
+    byId[row.id] = toShape(row);
+  }
+  for (const row of rows) {
+    if (row.parent_id == null) {
+      roots.push(byId[row.id]);
+    } else if (byId[row.parent_id]) {
+      byId[row.parent_id].replies.push(byId[row.id]);
+    }
+  }
+  return roots;
+}
+
+module.exports = { createComment, getComments };
