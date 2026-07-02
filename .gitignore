@@ -1,0 +1,19 @@
+node_modules/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# speckit framework tooling (não versionado — gerado pelo specify init)
+.claude/skills/
+.specify/scripts/
+.specify/templates/
+.specify/workflows/
+.specify/integrations/
+.specify/init-options.json
+.specify/integration.json
+.specify/feature.json
