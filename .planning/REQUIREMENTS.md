@@ -31,11 +31,11 @@
 
 ### Tests
 
-- [ ] **TEST-01**: Valid comment creation returns 201 with correct fields
-- [ ] **TEST-02**: Edit within 15 minutes succeeds; `edited: true` in response
-- [ ] **TEST-03**: Edit after 15 minutes returns 403
-- [ ] **TEST-04**: Soft-delete removes text but thread structure is preserved (replies still returned)
-- [ ] **TEST-05**: `<script>` and HTML in comment text is neutralized in stored/returned value
+- [x] **TEST-01**: Valid comment creation returns 201 with correct fields
+- [x] **TEST-02**: Edit within 15 minutes succeeds; `edited: true` in response
+- [x] **TEST-03**: Edit after 15 minutes returns 403
+- [x] **TEST-04**: Soft-delete removes text but thread structure is preserved (replies still returned)
+- [x] **TEST-05**: `<script>` and HTML in comment text is neutralized in stored/returned value
 
 ## v2 Requirements
 
@@ -76,11 +76,11 @@
 | COMMENT-05 | Phase 2 | Complete |
 | COMMENT-06 | Phase 2 | Complete |
 | COMMENT-07 | Phase 2 | Complete |
-| TEST-01 | Phase 3 | Pending |
-| TEST-02 | Phase 3 | Pending |
-| TEST-03 | Phase 3 | Pending |
-| TEST-04 | Phase 3 | Pending |
-| TEST-05 | Phase 3 | Pending |
+| TEST-01 | Phase 3 | Complete |
+| TEST-02 | Phase 3 | Complete |
+| TEST-03 | Phase 3 | Complete |
+| TEST-04 | Phase 3 | Complete |
+| TEST-05 | Phase 3 | Complete |
 
 **Coverage:**
 

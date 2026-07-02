@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-07-01T21:03:54.369Z"
+status: complete
+last_updated: "2026-07-01T21:30:40Z"
 progress:
   total_phases: 3
-  completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
-  percent: 67
+  completed_phases: 3
+  total_plans: 3
+  completed_plans: 3
+  percent: 100
 ---
 
 # Project State: fixture-blog Comments
@@ -22,7 +22,7 @@ progress:
 
 **Core Value:** A complete, well-tested comments feature that exercises realistic backend patterns so SDD framework approaches can be evaluated against the same concrete implementation.
 
-**Current Focus:** Phase 1 — Create & Read Comments
+**Current Focus:** All phases complete.
 
 ---
 
@@ -30,16 +30,16 @@ progress:
 
 | Field | Value |
 |-------|-------|
-| Active Phase | Phase 2: Edit & Soft-Delete |
-| Active Plan | None (planning not yet started) |
-| Phase Status | Phase 1 complete |
-| Overall Progress | 1/3 phases complete |
+| Active Phase | None (all phases complete) |
+| Active Plan | None |
+| Phase Status | Phase 3 complete |
+| Overall Progress | 3/3 phases complete |
 
 ```
-Progress: [███░░░░░░░] 33%
+Progress: [██████████] 100%
 Phase 1: Create & Read Comments  [x]
-Phase 2: Edit & Soft-Delete      [ ]
-Phase 3: Test Suite              [ ]
+Phase 2: Edit & Soft-Delete      [x]
+Phase 3: Test Suite              [x]
 ```
 
 ---
@@ -49,14 +49,17 @@ Phase 3: Test Suite              [ ]
 | Metric | Value |
 |--------|-------|
 | Phases total | 3 |
-| Phases complete | 1 |
+| Phases complete | 3 |
 | Requirements total | 17 |
-| Requirements delivered | 8 |
-| Plans created | 1 |
-| Plans complete | 1 |
+| Requirements delivered | 17 |
+| Plans created | 3 |
+| Plans complete | 3 |
 | Phase 1 duration | 2m 47s |
 | Phase 1 tasks | 7 |
 | Phase 1 files | 8 |
+| Phase 3 duration | 42s |
+| Phase 3 tasks | 2 |
+| Phase 3 files | 2 |
 
 ---
 
@@ -75,6 +78,8 @@ Phase 3: Test Suite              [ ]
 | STORAGE-01 folded into Phase 1 | Single-requirement phase folded into most-related neighbor per guidelines |
 | HTML sanitization via inline regex | No library needed at this scale; `/<[^>]*>/g` covers all HTML tags |
 | Rate limiter not persisted | Intentional; RATE-02 (persistent rate limit) deferred to v2 |
+| Export resetRateLimit() from rateLimiter | Test isolation only; no production behavior change |
+| DB_PATH=':memory:' env for tests | Each test file process gets its own in-memory DB; no cleanup needed across files |
 
 ### Architecture Notes
 
@@ -108,7 +113,9 @@ Phase 3: Test Suite              [ ]
 3. Read `.planning/REQUIREMENTS.md` for requirement status
 4. Start from Active Phase: Phase 1
 
-**Completed phases:** Phase 1 (Create & Read Comments) — 2026-07-01, 7 tasks, 2m 47s
+**Completed phases:**
+- Phase 1 (Create & Read Comments) — 2026-07-01, 7 tasks, 2m 47s
+- Phase 3 (Test Suite) — 2026-07-01, 2 tasks, 42s — npm test: 7/7 pass
 
 ---
 

@@ -12,7 +12,7 @@
 
 - [x] **Phase 1: Create & Read Comments** - Users can post and read comments on any blog post, with data persisted in SQLite
 - [x] **Phase 2: Edit & Soft-Delete** - Users can correct recent comments and soft-delete comments without breaking thread integrity (completed 2026-07-01)
-- [ ] **Phase 3: Test Suite** - Automated tests verify all critical comment behaviors
+- [x] **Phase 3: Test Suite** - Automated tests verify all critical comment behaviors (completed 2026-07-01)
 
 ---
 
@@ -65,7 +65,7 @@
   4. A test confirms soft-delete removes text from the API response while replies are still returned in the thread
   5. A test confirms that `<script>` tags and HTML injected into comment text are neutralized in both stored and returned values
 
-**Plans**: TBD
+**Plans**: 1/1 plans complete
 
 ---
 
@@ -75,7 +75,7 @@
 |-------|----------------|--------|-----------|
 | 1. Create & Read Comments | 1/1 | Complete | 2026-07-01 |
 | 2. Edit & Soft-Delete | 1/1 | Complete   | 2026-07-01 |
-| 3. Test Suite | 0/? | Not started | - |
+| 3. Test Suite | 1/1 | Complete   | 2026-07-01 |
 
 ---
 
