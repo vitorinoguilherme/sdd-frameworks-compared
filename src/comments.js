@@ -2,6 +2,19 @@ const { db } = require('./db');
 const { sanitizeText } = require('./sanitize');
 
 const MAX_TEXT_LENGTH = 1000;
+const EDIT_WINDOW_MS = 15 * 60 * 1000;
+
+function shapeComment(row) {
+  return {
+    id: row.id,
+    post_id: row.post_id,
+    parent_id: row.parent_id,
+    name: row.name,
+    text: row.text,
+    created_at: row.created_at,
+    edited: row.edited === 1,
+  };
+}
 
 function createComment({ postId, parentId, name, text }) {
   if (!name || !text || !postId) {
@@ -26,15 +39,7 @@ function createComment({ postId, parentId, name, text }) {
   );
   const result = stmt.run(String(postId), parentId ?? null, cleanName, cleanText);
   const row = db.prepare('SELECT * FROM comments WHERE id = ?').get(result.lastInsertRowid);
-  return {
-    id: row.id,
-    post_id: row.post_id,
-    parent_id: row.parent_id,
-    name: row.name,
-    text: row.text,
-    created_at: row.created_at,
-    edited: row.edited === 1,
-  };
+  return shapeComment(row);
 }
 
 function getComments(postId) {
@@ -69,4 +74,36 @@ function getComments(postId) {
   return roots;
 }
 
-module.exports = { createComment, getComments };
+function editComment(id, newText) {
+  const comment = db.prepare('SELECT * FROM comments WHERE id = ?').get(id);
+  if (!comment || comment.deleted_at) {
+    return { error: 'comment not found', status: 404 };
+  }
+  const age = Date.now() - new Date(comment.created_at).getTime();
+  if (age > EDIT_WINDOW_MS) {
+    return { error: 'edit window expired', status: 403 };
+  }
+  if (!newText) {
+    return { error: 'text is required', status: 400 };
+  }
+  const cleanText = sanitizeText(newText);
+  if (cleanText.length > MAX_TEXT_LENGTH) {
+    return { error: `text must be ${MAX_TEXT_LENGTH} characters or fewer`, status: 400 };
+  }
+  db.prepare('UPDATE comments SET text = ?, edited = 1 WHERE id = ?').run(cleanText, id);
+  const updated = db.prepare('SELECT * FROM comments WHERE id = ?').get(id);
+  return shapeComment(updated);
+}
+
+function deleteComment(id) {
+  const comment = db.prepare('SELECT * FROM comments WHERE id = ?').get(id);
+  if (!comment || comment.deleted_at) {
+    return { error: 'comment not found', status: 404 };
+  }
+  db.prepare(
+    "UPDATE comments SET deleted_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now') WHERE id = ?"
+  ).run(id);
+  return { deleted: true };
+}
+
+module.exports = { createComment, getComments, editComment, deleteComment };
