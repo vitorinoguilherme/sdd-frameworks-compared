@@ -24,7 +24,7 @@ Two files are added or changed; no new dependencies are introduced.
 
 ```
 src/comments.js          (new)  — in-memory store + all business logic
-src/server.js            (edit) — 3 new route branches + body-parsing helper
+src/server.js            (edit) — 4 new route branches + body-parsing helper
 test/comments.test.js    (new)  — all comment tests
 ```
 
@@ -65,7 +65,7 @@ Request body: `{ name: string, text: string, parentId?: string }`
 Validation:
 - `name`: required, non-empty after stripping HTML, max 100 chars
 - `text`: required, non-empty after stripping HTML, max 2 000 chars
-- `parentId`: if provided, must reference an existing comment on the same post
+- `parentId`: if provided, must reference an existing comment on the same post (soft-deleted comments are valid parents — thread gaps are acceptable)
 
 - **201** — created comment object
 - **400** — validation failure (missing/empty/too-long fields)
@@ -91,7 +91,7 @@ Validation:
 
 ### DELETE /comments/:id
 
-Soft-deletes a comment. Sets `text: null`; the entry remains in the store.
+Soft-deletes a comment. Sets `text: null`; the entry remains in the store. Idempotent — deleting an already-deleted comment returns 200.
 
 - **200** — comment object with `text: null`
 - **404** — comment not found
