@@ -10,10 +10,10 @@
 - [ ] **COMMENT-01**: User can create a comment with `name`, `text`, and `post_id` via `POST /posts/:id/comments`
 - [ ] **COMMENT-02**: User can create a reply comment by including a `parent_id`; replies to replies are rejected with 400 (1-level threading only)
 - [ ] **COMMENT-03**: `GET /posts/:id/comments` returns all comments for a post; soft-deleted parents appear as `"[comentário removido]"` with replies intact
-- [ ] **COMMENT-04**: User can edit a comment within 15 minutes of creation via `PUT /comments/:id`; response includes `"edited": true`
-- [ ] **COMMENT-05**: Edit attempted after 15 minutes returns 403 with `"edit window expired"`
-- [ ] **COMMENT-06**: User can soft-delete a comment via `DELETE /comments/:id`; record stays in DB, text removed from API responses
-- [ ] **COMMENT-07**: Soft-deleting a parent comment with replies shows `"[comentário removido]"` for the parent; replies remain fully visible
+- [x] **COMMENT-04**: User can edit a comment within 15 minutes of creation via `PUT /comments/:id`; response includes `"edited": true`
+- [x] **COMMENT-05**: Edit attempted after 15 minutes returns 403 with `"edit window expired"`
+- [x] **COMMENT-06**: User can soft-delete a comment via `DELETE /comments/:id`; record stays in DB, text removed from API responses
+- [x] **COMMENT-07**: Soft-deleting a parent comment with replies shows `"[comentário removido]"` for the parent; replies remain fully visible
 
 ### Validation & Security
 
@@ -72,10 +72,10 @@
 | LIMIT-01 | Phase 1 | Pending |
 | LIMIT-02 | Phase 1 | Pending |
 | RATE-01 | Phase 1 | Pending |
-| COMMENT-04 | Phase 2 | Pending |
-| COMMENT-05 | Phase 2 | Pending |
-| COMMENT-06 | Phase 2 | Pending |
-| COMMENT-07 | Phase 2 | Pending |
+| COMMENT-04 | Phase 2 | Complete |
+| COMMENT-05 | Phase 2 | Complete |
+| COMMENT-06 | Phase 2 | Complete |
+| COMMENT-07 | Phase 2 | Complete |
 | TEST-01 | Phase 3 | Pending |
 | TEST-02 | Phase 3 | Pending |
 | TEST-03 | Phase 3 | Pending |
@@ -83,6 +83,7 @@
 | TEST-05 | Phase 3 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 17 total
 - Mapped to phases: 17
 - Unmapped: 0
