@@ -1,7 +1,7 @@
 const http = require("http");
 const { posts } = require("./posts");
 const { parseBody } = require("./bodyParser");
-const { createComment } = require("./comments");
+const { createComment, getComments } = require("./comments");
 const { checkRateLimit } = require("./rateLimiter");
 
 function notFound(res) {
@@ -24,6 +24,12 @@ const server = http.createServer((req, res) => {
     return;
   }
   const postMatch = req.url.match(/^\/posts\/([^/]+)\/comments$/);
+  if (req.method === "GET" && postMatch) {
+    const comments = getComments(postMatch[1]);
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(comments));
+    return;
+  }
   if (req.method === "POST" && postMatch) {
     const ip = req.socket.remoteAddress;
     if (!checkRateLimit(ip)) {
