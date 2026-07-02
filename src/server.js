@@ -1,5 +1,8 @@
 const http = require("http");
 const { posts } = require("./posts");
+const { parseBody } = require("./bodyParser");
+const { createComment } = require("./comments");
+const { checkRateLimit } = require("./rateLimiter");
 
 function notFound(res) {
   res.writeHead(404, { "Content-Type": "application/json" });
@@ -18,6 +21,34 @@ const server = http.createServer((req, res) => {
     if (!post) return notFound(res);
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify(post));
+    return;
+  }
+  const postMatch = req.url.match(/^\/posts\/([^/]+)\/comments$/);
+  if (req.method === "POST" && postMatch) {
+    const ip = req.socket.remoteAddress;
+    if (!checkRateLimit(ip)) {
+      res.writeHead(429, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "rate limit exceeded" }));
+      return;
+    }
+    parseBody(req).then(body => {
+      const result = createComment({
+        postId: postMatch[1],
+        parentId: body.parent_id ?? null,
+        name: body.name,
+        text: body.text,
+      });
+      if (result.error) {
+        res.writeHead(result.status, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: result.error }));
+        return;
+      }
+      res.writeHead(201, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(result));
+    }).catch(() => {
+      res.writeHead(400, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "invalid request body" }));
+    });
     return;
   }
   notFound(res);
