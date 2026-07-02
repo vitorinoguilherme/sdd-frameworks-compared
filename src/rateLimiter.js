@@ -11,4 +11,8 @@ function checkRateLimit(ip) {
   return true;
 }
 
-module.exports = { checkRateLimit };
+function resetRateLimit() {
+  store.clear();
+}
+
+module.exports = { checkRateLimit, resetRateLimit };
