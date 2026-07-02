@@ -1,7 +1,7 @@
 const http = require("http");
 const { posts } = require("./posts");
 const { parseBody } = require("./bodyParser");
-const { createComment, getComments } = require("./comments");
+const { createComment, getComments, editComment, deleteComment } = require("./comments");
 const { checkRateLimit } = require("./rateLimiter");
 
 function notFound(res) {
@@ -55,6 +55,36 @@ const server = http.createServer((req, res) => {
       res.writeHead(400, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ error: "invalid request body" }));
     });
+    return;
+  }
+  const commentMatch = req.url.match(/^\/comments\/(\d+)$/);
+  if (req.method === "PUT" && commentMatch) {
+    const id = parseInt(commentMatch[1], 10);
+    parseBody(req).then(body => {
+      const result = editComment(id, body.text);
+      if (result.error) {
+        res.writeHead(result.status, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: result.error }));
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(result));
+    }).catch(() => {
+      res.writeHead(400, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "invalid request body" }));
+    });
+    return;
+  }
+  if (req.method === "DELETE" && commentMatch) {
+    const id = parseInt(commentMatch[1], 10);
+    const result = deleteComment(id);
+    if (result.error) {
+      res.writeHead(result.status, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: result.error }));
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(result));
     return;
   }
   notFound(res);
