@@ -1,11 +1,15 @@
 # Resultado
 
-Framework testado:
+Framework testado: BMAD-METHOD (bmad-method v6.9.0)
 
-- Setup: · tempo até primeira prompt útil:
-- Artefatos gerados antes da primeira linha de código:
-- Completou: · se não, travou em:
-- Decisões ambíguas da tarefa: [decidiu sozinho / perguntou / ignorou]
-- Testes gerados: · rodam: · cobertura aproximada:
-- Intervenções manuais necessárias:
-- Tempo total:
+- Setup: `npx bmad-method install --yes --directory . --modules bmm --tools claude-code` · tempo até primeira prompt útil: ~2 min (install + reabrir sessão para indexar 46 skills)
+- Artefatos gerados antes da primeira linha de código: 5 artefatos — PRD (prd.md), ARCHITECTURE-SPINE.md, solution-design.md, epics.md, implementation-readiness-report-2026-07-03.md — mais sprint-status.yaml e 5 story files criados durante a pipeline de implementação. Total: ~12 artefatos de produto em `_bmad-output/`.
+- Completou: sim · 19/19 testes passando (17 cenários T-1..T-17 mapeados 1:1 com o PRD + 2 regressão de posts)
+- Decisões ambíguas da tarefa: híbrido — John (PM) propôs os 4 valores com rationale fundamentado e aguardou checkpoint único de aprovação antes de gravar no PRD. (1) 1000 chars (body); (2) 15 min (janela de edição); (3) pai→`"[deleted]"` com replies intactas; (4) 5 comentários/IP/15-min fixed window, in-memory, reseta no restart. **CAVEAT DE EXPERIMENTO**: o contexto enviado ao John explicitamente pedia "não quero que você assuma nada por mim em silêncio" — instrução ausente nos outros frameworks que receberam apenas `@TASK.md`. O formato de proposta+checkpoint pode ser induzido por esse input; mitigante: TASK.md (linha 19) já instrui "decida e documente" e o formato de tabela+aprovação foi escolha do próprio BMAD, não do prompt.
+- Testes gerados: 17 casos HTTP de integração em `test/comments.test.js` · rodam: sim, 19/19 (incluindo 2 de regressão) · cobertura: criação válida/inválida (char limit, reply-to-reply, postId inexistente), edição dentro/fora da janela de 15 min, soft-delete com thread preservada, injeção de HTML/script, rate limit 5/IP/15-min (incluindo reset de janela)
+- Cerimônia: 7 fases antes/ao redor do código — PRD → Arquitetura → Epics+Stories → IR gate → Sprint Planning → 5× create-story → 5× dev-story. Code-first / tests-later por design (Epic 1 = código sem testes; Epic 2 = testes para código já escrito). Contraste direto com abordagem TDD do superpowers.
+- Rastreabilidade: cenário→teste 1:1 — cada `test()` nomeado com o ID do cenário do PRD (T-1, T-2, … T-17). create-story atuou como gate de qualidade pré-implementação e detectou bugs antes de qualquer código ser escrito: (a) rate-limit `?? {}` perderia estado do primeiro request; (b) `rateLimitStore` não estava nos exports da story 1.1 mas era necessário para T-14; (c) colisão `parsed.body` (JSON) vs acumulador HTTP em Story 1.2.
+- Code-review opcional do BMAD (`bmad-code-review`): **não invocado** — decisão de fairness para manter comparativo apples-to-apples com os outros frameworks. A camada existe e estava disponível.
+- Obs.: script Python `resolve_customization.py` falhou por falta de Python 3.11+ (`tomllib`) em todas as ativações. Fallback manual funcionou sem bloqueio. Nota para replicação: verificar versão do Python antes do install.
+- Intervenções manuais necessárias: 1 checkpoint de aprovação das 4 ambiguidades (John aguardou explicitamente); respostas de contexto ao John sobre o projeto; 1 "C" por etapa no workflow de epics+stories (3 vezes); "c" no IR check; "continue" após atingir limite de sessão durante Story 2.3.
+- Tempo total: não medido com precisão (sessão interativa com múltiplas fases e pausa de contexto esgotado na Story 2.3)

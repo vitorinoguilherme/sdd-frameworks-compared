@@ -1,0 +1,3 @@
+# Tooling do BMAD — não comitar o framework, só os artefatos de produto
+_bmad/
+.claude/

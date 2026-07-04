@@ -1,0 +1,64 @@
+# generated: 2026-07-03
+# last_updated: 2026-07-03
+# project: Comment System — Blog Application (fixture-blog)
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; sprint-status surfaces open ones
+
+generated: "2026-07-03"
+last_updated: "2026-07-03"  # updated: 2-2 ready-for-dev
+project: "Comment System — Blog Application (fixture-blog)"
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # ── Epic 1: Comment System API ──────────────────────────────────────────────
+  # A caller can create, read, edit, and soft-delete threaded comments via HTTP.
+  epic-1: in-progress
+  1-1-comments-module: review
+  1-2-http-comment-endpoints: review
+  epic-1-retrospective: optional
+
+  # ── Epic 2: Test Suite ───────────────────────────────────────────────────────
+  # All 17 PRD test scenarios covered by automated tests.
+  epic-2: in-progress
+  2-1-comment-creation-and-listing-tests: review
+  2-2-edit-and-delete-operation-tests: review
+  2-3-security-and-rate-limit-tests: review
+  epic-2-retrospective: optional
