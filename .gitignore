@@ -1,0 +1,10 @@
+# Node
+node_modules/
+
+# Ralph loop runtime files (not part of the committed product)
+.ralph-done
+loop.log
+
+# Agent scratch files — preserved in RALPH-POST-DRAFT.md instead
+LEARNINGS.md
+DECISIONS.md
