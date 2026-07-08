@@ -1,0 +1,15 @@
+# Worktrees locais (as branches test/* já são refs e vão ao remoto; o diretório é só checkout local)
+worktrees/
+
+# Sandboxes isoladas por método (HOME isolado, caches, binários ~245MB, regeneráveis)
+.iso/
+
+# Tooling / planejamento GSD
+.planning/
+.claude/
+
+# Documentos de análise / rascunhos (não versionar)
+*-POST-DRAFT.md
+GAP-ANALYSIS-PROJECTS.md
+HANDOFF.md
+MECHANISM-MAP.md
