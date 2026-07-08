@@ -1,8 +1,9 @@
 # Worktrees locais (as branches test/* já são refs e vão ao remoto; o diretório é só checkout local)
 worktrees/
 
-# Sandboxes isoladas por método (HOME isolado, caches, binários ~245MB, regeneráveis)
+# Sandboxes isoladas por método (HOME isolado, caches, binários, regeneráveis; contêm credenciais OAuth reais)
 .iso/
+.gsd-iso/
 
 # Tooling / planejamento GSD
 .planning/
